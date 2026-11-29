@@ -247,7 +247,11 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 | `Overfitting_analysis` | Train–test gaps and feature counts of the fitness models | `FigureS10A_*` (Figure S10A) |
 | `Plasmid_analysis` | Replicon vs cargo fitness effects (LMMs, matching, ONT linkage, copy number) | `FigureS6_*` (Figure S6), `TableS4_*` (Table S4), supporting `Figure_*` and `Table_*` files |
 
-`Plasmid_analysis/output/additional/` and `EdgeEffect_analysis/output/additional/` hold tables produced by code that is not included. In `EdgeEffect_analysis/output/additional/`, `pangenome_GWAS_spatially_corrected.tsv` combines the per-condition pyseer pan-genome results on spatially corrected fitness (`input/pyseer/spatial/`) into one table, and `SNP_GWAS_significant_spatially_corrected.csv` lists the significant SNP associations (pyseer, FDR < 0.05) on spatially corrected fitness. `Pangenome_plasmid_mapping` provides its output tables only; the BLAST, annotation and best-hit selection steps that produced them are not included. `Pangenome_plasmid_mapping.tsv` contains all qualifying alignments (≥95% identity, ≥90% query coverage).
+Provided without the code that produced them:
+
+- `Plasmid_analysis/output/additional/`
+- `EdgeEffect_analysis/output/additional/`: pan-genome GWAS on spatially corrected fitness, all results in one table; significant SNP GWAS hits (FDR < 0.05)
+- `Pangenome_plasmid_mapping/output/`: BLAST hits (≥95% identity, ≥90% query coverage) and best hit per gene
 
 `Supplementary_tables/` holds Supplementary Tables S1 (conditions, their activity, target, class, category and cluster), S2 (Kleborate genotypes of the 1,462 isolates) and S5 (condition index used in each figure) as Excel files.
 
