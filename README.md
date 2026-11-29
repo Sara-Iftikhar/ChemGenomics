@@ -34,12 +34,12 @@ Input data are not stored in this repository due to file size. Download from Zen
 ```text
 /OriginalData/
 ├── *.csv, *.tsv, *.Rtab, *.fa    # tables listed below
-├── conditions/plate_tr_1-4.tsv   # move the four plate_tr_*.tsv files here
+├── conditions/plate_layout_1-4.tsv   # move the four plate_layout_*.tsv files here
 └── *.zip                         # unzip before running
 ```
 
 ```bash
-cd /OriginalData && mkdir -p conditions && mv plate_tr_*.tsv conditions/
+cd /OriginalData && mkdir -p conditions && mv plate_layout_*.tsv conditions/
 for z in *.zip; do unzip -q "$z"; done
 Rscript /path/to/repo/OriginalAnalysis/Figures_FitnessValue.R
 ```
@@ -48,27 +48,27 @@ Rscript /path/to/repo/OriginalAnalysis/Figures_FitnessValue.R
 
 | Path | Description |
 |---|---|
-| `absolute_fitness_ML.csv` | Main absolute-fitness matrix for ML and condition-level analyses |
-| `AMR_genes.csv` | AMR gene matrix used for resistance feature analysis and plotting |
+| `fitness_matrix.csv` | Main absolute-fitness matrix for ML and condition-level analyses |
+| `AMR_stress_virulence_genes.csv` | AMR gene matrix used for resistance feature analysis and plotting |
 | `AMRFinder_results.tsv` | AMRFinder output with detected AMR, virulence, and related gene annotations |
-| `condition_group.csv` | Metadata linking conditions to categories, chemicals, and chemical classes |
-| `gene_1.csv` | Isolate/gene annotation table for pan-genome and prediction analyses |
+| `condition_metadata.csv` | Metadata linking conditions to categories, chemicals, and chemical classes |
+| `gene_locus_tags.csv` | Isolate/gene annotation table for pan-genome and prediction analyses |
 | `gene_presence_absence.Rtab` | Roary-style gene presence/absence matrix |
-| `group_3530_presence_absence.tsv` | Group-level gene presence/absence table |
-| `GWAS_results_SNPs_Pangenome.csv` | Combined SNP and pan-genome GWAS hit table |
-| `ML_clusters.csv` | ML cluster assignments for cluster-level analysis |
-| `pangenome_pliotropy.csv` | Genes associated with multiple conditions or traits |
+| `gene_group_presence_absence.tsv` | Group-level gene presence/absence table |
+| `SNP_pangenome_GWAS_results.csv` | Combined SNP and pan-genome GWAS hit table |
+| `isolate_clusters.csv` | ML cluster assignments for cluster-level analysis |
+| `pangenome_pleiotropy.csv` | Genes associated with multiple conditions or traits |
 | `pan_genome_reference.fa` | Pan-genome FASTA reference |
-| `predictive_totall_importance_1.csv` | Aggregated feature-importance table |
-| `SHAP_important_features.csv` | SHAP-based feature importance from ML models |
-| `SNP_GWAS_annot.csv` | Annotation table for SNP GWAS hits |
-| `summary_ARG.tsv` | ARG/plasmid annotation summary |
-| `total_distance_matrix.csv` | Pairwise distance matrix for clustering and visualization |
-| `tot_results.tsv` | Combined results table for downstream analysis |
+| `predictive_total_importance.csv` | Aggregated feature-importance table |
+| `SHAP_top_features.csv` | SHAP-based feature importance from ML models |
+| `SNP_GWAS_annotated.csv` | Annotation table for SNP GWAS hits |
+| `plasmid_replicons.tsv` | ARG/plasmid annotation summary |
+| `isolate_distance_matrix.csv` | Pairwise distance matrix for clustering and visualization |
+| `kleborate_results.tsv` | Combined results table for downstream analysis |
 | `conditions/` | Plate-layout files mapping colony positions to isolate identifiers |
-| `assay_results_full.zip` | Raw IRIS colony assay result files |
-| `results_prediction.zip` | ML prediction result files |
-| `panGenome.zip` | Pan-genome GWAS result files |
+| `IRIS_colony_measurements.zip` | Raw IRIS colony assay result files |
+| `prediction_results.zip` | ML prediction result files |
+| `pangenome_GWAS.zip` | Pan-genome GWAS result files |
 | `SNP_GWAS.zip` | SNP GWAS result files |
 
 ---
@@ -220,12 +220,12 @@ Place the revised dataset in `OriginalData/` and extract all `Revision_*.zip` fi
     ├── ML_analysis/
     ├── Opacity_analysis/
     ├── Overfitting_analysis/
-    ├── Pangenome_genomic_context/
+    ├── Pangenome_plasmid_mapping/
     ├── Phylogenetic_tree/
     └── Plasmid_analysis/
 ```
 
-Each analysis folder (except `Pangenome_genomic_context`, which provides output only) has one script named after the folder, an `output/` folder and, where needed, an `input/` folder. Run from the project root:
+Each analysis folder (except `Pangenome_plasmid_mapping`, which provides output only) has one script named after the folder, an `output/` folder and, where needed, an `input/` folder. Run from the project root:
 
 ```bash
 Rscript Revision/Plasmid_analysis/Plasmid_analysis.R
@@ -240,13 +240,13 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 | `Phylogenetic_tree` | Phylogeny annotated with ST, resistance and virulence | `FigureS3A_*` panels (Figure S3A), rooted trees (`.nwk`) |
 | `Clonality_analysis` | Genomic vs phenotypic similarity, including by SNP-distance interval (Figure S3B); GWAS robustness to clone pruning | `phenotypic_similarity/` (incl. `FigureS3B_*`), `clone_pruning_comparison_0.001/` and `_010/` |
 | `EdgeEffect_analysis` | Plate edge-effect correction and its effect on GWAS | corrected fitness, `spatial_sensitivity.csv`, `GWAS_spatial_concordance` |
-| `Pangenome_genomic_context` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `combined_blast_results_annotated.tsv`<br>BLAST hits of pan-genome genes against chromosomal and plasmid fragments, with location (chromosome or plasmid) and plasmid replicon per hit |
+| `Pangenome_plasmid_mapping` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `Pangenome_plasmid_mapping.tsv`<br>All BLAST hits of pan-genome genes against the chromosomal and plasmid contigs of the 175 isolates, with location (chromosome or plasmid), plasmid replicon and contig length per hit<br><br>`Gene_presence_absence_best_plasmid_mapping.tsv`<br>Best hit per gene (13,750 genes) with its location and replicon, the BLAST–Panaroo agreement for the gene (`blast_present`, `panaroo_present`, `pearson_r`, `status`; `NA` where not computed) and the gene's presence/absence in the 1,462 isolates |
 | `ML_analysis` | Performance of the fitness-prediction models across models, feature sets and condition categories | `Figure5B_*`, `Figure5C_*`, `FigureS9_*`, `Manuscript_*.csv` summary tables |
 | `Opacity_analysis` | (A) ST and capsule effects on colony area vs opacity; (B) size–opacity concordance and ST23 deviation | `TableS3_*` (Table S3), `FigureS4_*` (Figure S4), ST/capsule results, concordance tables |
 | `Overfitting_analysis` | Train–test gaps and feature counts of the fitness models | `FigureS10A_*` (Figure S10A) |
 | `Plasmid_analysis` | Replicon vs cargo fitness effects (LMMs, matching, ONT linkage, copy number) | `FigureS6_*` (Figure S6), `TableS4_*` (Table S4), supporting `Figure_*` and `Table_*` files |
 
-`Plasmid_analysis/output/additional/` holds tables produced by code that is not included. `Pangenome_genomic_context` provides its main output only; the BLAST and annotation steps that produced it are not included. The table contains all qualifying alignments (≥95% identity, ≥90% query coverage); selecting the best alignment per gene and genome is not included.
+`Plasmid_analysis/output/additional/` holds tables produced by code that is not included. `Pangenome_plasmid_mapping` provides its output tables only; the BLAST, annotation and best-hit selection steps that produced them are not included. `Pangenome_plasmid_mapping.tsv` contains all qualifying alignments (≥95% identity, ≥90% query coverage).
 
 ### Input files
 
@@ -254,21 +254,21 @@ Files in each analysis's own `input/` folder (the bold rows list other analysis 
 
 | File | Description |
 |---|---|
-| **`Phylogenetic_tree`** | *also reads `tot_results.tsv` from `OriginalData/`* |
+| **`Phylogenetic_tree`** | *also reads `kleborate_results.tsv` from `OriginalData/`* |
 | `aln_snps.tree` | FastTree phylogeny of the 1,462 isolates from the core-SNP alignment |
-| **`Clonality_analysis`** | *also reads `absolute_fitness_ML.csv` from `OriginalData/`* |
+| **`Clonality_analysis`** | *also reads `fitness_matrix.csv` from `OriginalData/`* |
 | `pairwise_snp_distances_fixed.tsv` | Pairwise SNP distances between all isolates |
 | `merged_gene_gwas_results.csv` | Pan-genome GWAS (Scoary) results per condition, all isolates |
 | `merged_scoary_results_0.001.csv` | The same GWAS after clone pruning at threshold 0.001 (10 replicates) |
 | `merged_scoary_results_010.csv` | The same GWAS after clone pruning at threshold 0.10 (10 replicates) |
-| **`EdgeEffect_analysis`** | *also reads `assay_results_full.zip` and `plate_tr_1-4.tsv` from `OriginalData/`* |
+| **`EdgeEffect_analysis`** | *also reads `IRIS_colony_measurements.zip` and `plate_layout_1-4.tsv` from `OriginalData/`* |
 | `pyseer/original/`, `pyseer/spatial/` | pyseer GWAS per condition on original and spatially corrected fitness |
-| **`ML_analysis`** | *also reads `absolute_fitness_ML.csv` and `condition_group.csv` from `OriginalData/`* |
+| **`ML_analysis`** | *also reads `fitness_matrix.csv` and `condition_metadata.csv` from `OriginalData/`* |
 | `all_runs_combined.csv` | Per-run ML results (five runs) for every condition, model, feature set and split; Part 1 averages these into `all_models_mean_sd_five_runs.csv` in `output/` (model performance, mean ± SD over five runs, per condition), which Part 2 and the Opacity and Overfitting analyses use |
-| **`Opacity_analysis`** | *also reads `all_models_mean_sd_five_runs.csv` from `ML_analysis`, and `absolute_fitness_ML.csv`, `tot_results.tsv`, `condition_group.csv` from `OriginalData/`* |
+| **`Opacity_analysis`** | *also reads `all_models_mean_sd_five_runs.csv` from `ML_analysis`, and `fitness_matrix.csv`, `kleborate_results.tsv`, `condition_metadata.csv` from `OriginalData/`* |
 | `supp_table_S2.csv` | Supplementary Table S2: Kleborate genotypes per isolate (ST, K/O locus, virulence and resistance scores) |
 | `Opacity_all_conditions_traits.csv` | Colony opacity per isolate and condition |
-| **`Overfitting_analysis`** | *also reads `all_models_mean_sd_five_runs.csv` from `ML_analysis`, and `condition_group.csv` from `OriginalData/`* |
+| **`Overfitting_analysis`** | *also reads `all_models_mean_sd_five_runs.csv` from `ML_analysis`, and `condition_metadata.csv` from `OriginalData/`* |
 | `feature_counts_aggregated.csv` | Number of pan-genome, SNP and unitig features selected per condition (mean ± SD over five runs) |
 | **`Plasmid_analysis`** | *reads only its own inputs* |
 | `LMM_all_results.csv` | LMM estimates per condition × replicon under each model |
