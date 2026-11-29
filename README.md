@@ -240,20 +240,18 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 |---|---|---|
 | `Phylogenetic_tree` | Phylogeny annotated with ST, resistance and virulence | `FigureS3A_*` panels (Figure S3A), rooted trees (`.nwk`) |
 | `Clonality_analysis` | Genomic vs phenotypic similarity, including by SNP-distance interval (Figure S3B); GWAS robustness to clone pruning | `phenotypic_similarity/` (incl. `FigureS3B_*`), `clone_pruning_comparison_0.001/` and `_010/` |
-| `EdgeEffect_analysis` | Plate edge-effect correction and its effect on GWAS | corrected fitness, `spatial_sensitivity.csv`, `GWAS_spatial_concordance` |
+| `EdgeEffect_analysis` | Plate edge-effect correction and its effect on GWAS | corrected fitness, `spatial_sensitivity.csv`, `GWAS_spatial_concordance`<br><br>`additional/` (code not included): `pangenome_GWAS_spatially_corrected.tsv` (pan-genome GWAS on spatially corrected fitness, all results in one table); `SNP_GWAS_significant_spatially_corrected.csv` (significant SNP GWAS hits, FDR < 0.05) |
 | `Pangenome_plasmid_mapping` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `Pangenome_plasmid_mapping.tsv`<br>All BLAST hits of pan-genome genes against the chromosomal and plasmid contigs of the 175 isolates, with location (chromosome or plasmid), plasmid replicon and contig length per hit<br><br>`Gene_presence_absence_best_plasmid_mapping.tsv`<br>Best hit per gene (13,750 genes) with its location and replicon, the BLAST–Panaroo agreement for the gene (`blast_present`, `panaroo_present`, `pearson_r`, `status`; `NA` where not computed) and the gene's presence/absence in the 1,462 isolates |
 | `ML_analysis` | Performance of the fitness-prediction models across models, feature sets and condition categories | `Figure5B_*`, `Figure5C_*`, `FigureS9_*`, `Manuscript_*.csv` summary tables |
 | `Opacity_analysis` | (A) ST and capsule effects on colony area vs opacity; (B) size–opacity concordance and ST23 deviation | `TableS3_*` (Table S3), `FigureS4_*` (Figure S4), ST/capsule results, concordance tables |
 | `Overfitting_analysis` | Train–test gaps and feature counts of the fitness models | `FigureS10A_*` (Figure S10A) |
 | `Plasmid_analysis` | Replicon vs cargo fitness effects (LMMs, matching, ONT linkage, copy number) | `FigureS6_*` (Figure S6), `TableS4_*` (Table S4), supporting `Figure_*` and `Table_*` files |
+| `Supplementary_tables` | Supplementary tables of the manuscript (no script) | `SupplementalTableS1.xlsx` (conditions), `SupplementalTableS2.xlsx` (Kleborate genotypes of the 1,462 isolates), `SupplementalTableS5.xlsx` (condition index per figure) |
 
 Provided without the code that produced them:
 
-- `Plasmid_analysis/output/additional/`
-- `EdgeEffect_analysis/output/additional/`: pan-genome GWAS on spatially corrected fitness, all results in one table; significant SNP GWAS hits (FDR < 0.05)
-- `Pangenome_plasmid_mapping/output/`: BLAST hits (≥95% identity, ≥90% query coverage) and best hit per gene
-
-`Supplementary_tables/` holds Supplementary Tables S1 (conditions, their activity, target, class, category and cluster), S2 (Kleborate genotypes of the 1,462 isolates) and S5 (condition index used in each figure) as Excel files.
+- `EdgeEffect_analysis/output/additional/`: `pangenome_GWAS_spatially_corrected.tsv` (pan-genome GWAS on spatially corrected fitness, all results in one table); `SNP_GWAS_significant_spatially_corrected.csv` (significant SNP GWAS hits, FDR < 0.05)
+- `Pangenome_plasmid_mapping/output/`: `Pangenome_plasmid_mapping.tsv` (BLAST hits, ≥95% identity, ≥90% query coverage); `Gene_presence_absence_best_plasmid_mapping.tsv` (best hit per gene)
 
 ### Input files
 
