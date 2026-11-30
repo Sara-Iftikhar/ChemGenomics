@@ -217,6 +217,7 @@ Place the revised dataset in `OriginalData/` and extract all `Revision_*.zip` fi
 └── Revision/
     ├── Clonality_analysis/
     ├── EdgeEffect_analysis/
+    ├── GWAS_concordance/
     ├── ML_analysis/
     ├── Opacity_analysis/
     ├── Overfitting_analysis/
@@ -226,7 +227,7 @@ Place the revised dataset in `OriginalData/` and extract all `Revision_*.zip` fi
     └── Supplementary_tables/
 ```
 
-Each analysis folder (except `Pangenome_plasmid_mapping`, which provides output only, and `Supplementary_tables`) has one script named after the folder, an `output/` folder and, where needed, an `input/` folder. Run from the project root:
+Each analysis folder (except `GWAS_concordance` and `Pangenome_plasmid_mapping`, which provide output only, and `Supplementary_tables`) has one script named after the folder, an `output/` folder and, where needed, an `input/` folder. Run from the project root:
 
 ```bash
 Rscript Revision/Plasmid_analysis/Plasmid_analysis.R
@@ -241,6 +242,7 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 | `Phylogenetic_tree` | Phylogeny annotated with ST, resistance and virulence | `FigureS3A_*` panels (Figure S3A), rooted trees (`.nwk`) |
 | `Clonality_analysis` | Genomic vs phenotypic similarity, including by SNP-distance interval (Figure S3B); GWAS robustness to clone pruning | `phenotypic_similarity/` (incl. `FigureS3B_*`), `clone_pruning_comparison_0.001/` and `_010/` |
 | `EdgeEffect_analysis` | Plate edge-effect correction and its effect on GWAS | corrected fitness, `spatial_sensitivity.csv`, `GWAS_spatial_concordance`<br><br>`additional/` (code not included): `pangenome_GWAS_spatially_corrected.tsv` (pan-genome GWAS on spatially corrected fitness, all results in one table); `SNP_GWAS_significant_spatially_corrected.csv` (significant SNP GWAS hits, FDR < 0.05) |
+| `GWAS_concordance` | Gene–condition associations significant in both Scoary and pyseer (code not included) | `pangenome_GWAS_concordant_hits.tsv` (pan-genome genes, with chromosomal or plasmid context); `SNP_GWAS_concordant_hits.tsv` (SNPs, with annotation); `AMR_stress_virulence_GWAS.xlsx` (AMR, stress and virulence genes, with column definitions) |
 | `Pangenome_plasmid_mapping` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `Pangenome_plasmid_mapping.tsv`<br>All BLAST hits of pan-genome genes against the chromosomal and plasmid contigs of the 175 isolates, with location (chromosome or plasmid), plasmid replicon and contig length per hit<br><br>`Gene_presence_absence_best_plasmid_mapping.tsv`<br>Best hit per gene (13,750 genes) with its location and replicon, the BLAST–Panaroo agreement for the gene and the gene's presence/absence in the 1,462 isolates |
 | `ML_analysis` | Performance of the fitness-prediction models across models, feature sets and condition categories | `Figure5B_*`, `Figure5C_*`, `FigureS9_*`, `Manuscript_*.csv` summary tables |
 | `Opacity_analysis` | (A) ST and capsule effects on colony area vs opacity; (B) size–opacity concordance and ST23 deviation | `TableS3_*` (Table S3), `FigureS4_*` (Figure S4), ST/capsule results, concordance tables |
