@@ -249,7 +249,7 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 | `Opacity_analysis` | (A) ST and capsule effects on colony area vs opacity; (B) size–opacity concordance and ST23 deviation | `TableS3_*` (Table S3), `FigureS4_*` (Figure S4), ST/capsule results, concordance tables |
 | `Overfitting_analysis` | Train–test gaps and feature counts of the fitness models | `FigureS10A_*` (Figure S10A) |
 | `Plasmid_analysis` | Replicon vs cargo fitness effects (LMMs, matching, ONT linkage, copy number) | `FigureS6_*` (Figure S6), `TableS4_*` (Table S4), supporting `Figure_*` and `Table_*` files |
-| `Supplementary_tables` | Supplementary tables of the manuscript (no script) | `SupplementalTableS1.xlsx` (conditions), `SupplementalTableS2.xlsx` (Kleborate genotypes of the 1,462 isolates), `SupplementalTableS5.xlsx` (condition index per figure) |
+| `Supplementary_tables` | Supplementary tables of the manuscript (no script) | Same files as `SupplementaryTables/` in this repository |
 
 ### Input files
 
