@@ -27,7 +27,7 @@ The `iris_processed_file/` directory contains corrected IRIS colony assay files 
 
 Input data are not stored in this repository due to file size. Download from Zenodo:
 
-**Data DOI:** https://doi.org/10.5281/zenodo.24627675
+**Data DOI:** https://doi.org/10.5281/zenodo.24681329
 
 `Figures_FitnessValue.R` reads its input from the absolute path `/OriginalData/`, so place the downloaded files there (or mount the folder at `/OriginalData`, e.g. `docker run -v "$PWD/OriginalData:/OriginalData" ...`):
 
@@ -205,7 +205,7 @@ Models were trained on 160 conditions using GWAS-significant genes (Benjamini-Ho
 
 ## Revision Analyses
 
-Analyses added during manuscript revision. Their scripts and data are in the Zenodo release ([10.5281/zenodo.24627675](https://doi.org/10.5281/zenodo.24627675); `Revision_*.zip`, `OriginalData.zip`), in which isolates are identified by **BioSample accession** and only the **1,462 study isolates** and **214 conditions** are kept.
+Analyses added during manuscript revision. Their scripts and data are in the Zenodo release ([10.5281/zenodo.24681329](https://doi.org/10.5281/zenodo.24681329); `Revision_*.zip`, `OriginalData.zip`), in which isolates are identified by **BioSample accession** and only the **1,462 study isolates** and **214 conditions** are kept.
 
 ### Setup
 
@@ -243,7 +243,7 @@ Required R packages: `tidyverse`, `patchwork`, `scales`, `ragg`, `broom`, `fixes
 | `Clonality_analysis` | Genomic vs phenotypic similarity, including by SNP-distance interval (Figure S3B); GWAS robustness to clone pruning | `phenotypic_similarity/` (incl. `FigureS3B_*`), `clone_pruning_comparison_0.001/` and `_010/` |
 | `EdgeEffect_analysis` | Plate edge-effect correction and its effect on GWAS | corrected fitness, `spatial_sensitivity.csv`, `GWAS_spatial_concordance`<br><br>`additional/` (code not included): `pangenome_GWAS_spatially_corrected.tsv` (pan-genome GWAS on spatially corrected fitness, all results in one table); `SNP_GWAS_significant_spatially_corrected.csv` (significant SNP GWAS hits, FDR < 0.05) |
 | `GWAS_concordance` | Pan-genome and AMR/stress/virulence gene associations supported by both Scoary and pyseer, with their chromosomal or plasmid context (Figure S7) | `Figure_S7/Figure_S7` (Figure S7), `FINAL_Pangenome_*.tsv`, `FINAL_ARG_*.tsv`, summary tables<br><br>Provided (code not included): `SNP_GWAS_concordant_hits.tsv` (SNPs), `AMR_stress_virulence_GWAS.xlsx` (with column definitions) |
-| `Pangenome_plasmid_mapping` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `Pangenome_plasmid_mapping.tsv`<br>All BLAST hits of pan-genome genes against the chromosomal and plasmid contigs of the 175 isolates, with location (chromosome or plasmid), plasmid replicon and contig length per hit<br><br>`Gene_presence_absence_best_plasmid_mapping.tsv`<br>Best hit per gene (13,750 genes) with its location and replicon, the BLAST–Panaroo agreement for the gene and the gene's presence/absence in the 1,462 isolates |
+| `Pangenome_plasmid_mapping` | Genomic context of pan-genome genes: chromosomal or plasmid location of each gene, inferred from long-read assemblies of 175 isolates | `Pangenome_plasmid_mapping.tsv`<br>All BLAST hits of pan-genome genes against the chromosomal and plasmid contigs of the 175 isolates, with location (chromosome or plasmid), plasmid replicon and contig length per hit |
 | `ML_analysis` | Performance of the fitness-prediction models across models, feature sets and condition categories | `Figure5B_*`, `Figure5C_*`, `FigureS9_*`, `Manuscript_*.csv` summary tables |
 | `Opacity_analysis` | (A) ST and capsule effects on colony area vs opacity; (B) size–opacity concordance and ST23 deviation | `TableS3_*` (Table S3), `FigureS4_*` (Figure S4), ST/capsule results, concordance tables |
 | `Overfitting_analysis` | Train–test gaps and feature counts of the fitness models | `FigureS10A_*` (Figure S10A) |
