@@ -11,6 +11,7 @@ This repository contains code and tools for high-throughput chemical genomics sc
 | `iris_processed_file/` | Manually corrected IRIS colony assay files (`*_modified.iris`) |
 | `OriginalAnalysis/Figures_FitnessValue.R` | R script to generate all fitness, GWAS, AMR, pan-genome, and ML figures |
 | `fitness-predictor/` | CLI tool to predict bacterial fitness from genome FASTA (conda / Docker) |
+| `SupplementaryTables/` | Supplementary Tables S1 (conditions), S2 (Kleborate genotypes of the 1,462 isolates) and S5 (condition index per figure) of the manuscript (Excel) |
 | Revision analyses | Scripts and data for the manuscript revision, available on Zenodo (see [Revision Analyses](#revision-analyses)) |
 
 ---
